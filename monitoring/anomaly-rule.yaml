@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: anomaly-rule
+  namespace: go-ai
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: anomaly
+      rules:
+        - alert: HighAnomalyRate
+          expr: increase(anomalies_total[1m]) > 5
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "More than 5 anomalies per minute on go-ai-service"

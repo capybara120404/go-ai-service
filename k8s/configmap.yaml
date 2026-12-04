@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: go-ai-config
+  namespace: go-ai
+data:
+  REDIS_ADDR: "redis.go-ai.svc.cluster.local:6379"
+  CACHE_ENABLED: "true"
+  CACHE_TTL_SECONDS: "1"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: redis-config
+  namespace: go-ai
+data:
+  redis.conf: |
+    bind 0.0.0.0
+    protected-mode no
+    maxmemory 128mb
+    maxmemory-policy allkeys-lru
+    save ""
+    appendonly no

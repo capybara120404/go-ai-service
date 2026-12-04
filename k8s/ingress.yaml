@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: go-ai-ingress
+  namespace: go-ai
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: go-ai.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: go-ai-service
+                port:
+                  number: 80
